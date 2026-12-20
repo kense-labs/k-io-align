@@ -1,4 +1,4 @@
-namespace core;
+namespace io_align_core;
 import std;
 
 fn is_pow2(a: i64) -> bool {
