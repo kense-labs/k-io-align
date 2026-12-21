@@ -29,4 +29,22 @@ fn main() {
             k += 1;
         }
     }
+    for v in 0..10 {
+        var up: i64 = 0;
+        var dn: i64 = 0;
+        var pd: i64 = 0;
+        let r1 = io_align::align_up(v, 4, up);
+        let r2 = io_align::align_down(v, 4, dn);
+        let r3 = io_align::padding_for(v, 4, pd);
+        var lay = io_align::Layout { .. };
+        var off: i64 = 0;
+        var tot: i64 = 0;
+        let r4 = io_align::place_field(lay, v, 4, off);
+        let r5 = io_align::finish_layout(lay, tot);
+        let ok = r1 == 0 && r2 == 0 && r3 == 0 && r4 == 0 && r5 == 0
+            && up == v + pd && dn <= v && up >= v && io_align::is_aligned(up, 4)
+            && io_align::is_aligned(dn, 4) && tot == up;
+        law(k, true, ok, ok);
+        k += 1;
+    }
 }

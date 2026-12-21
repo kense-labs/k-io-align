@@ -3,8 +3,14 @@
 建议导入名为 `io_align`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-pad_to(input, options) -> Result
-align_diagnostic(error) -> Diagnostic
+pad_to(buf&, align, fill, added&) -> i64
+place_field(lay&, field_size, field_align, offset&) -> i64
+finish_layout(lay&, total_size&) -> i64
+align_up(val, align, out&) -> i64
+align_down(val, align, out&) -> i64
+padding_for(val, align, out&) -> i64
+is_aligned(val, align) -> bool
+align_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

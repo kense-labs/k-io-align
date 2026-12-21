@@ -2,6 +2,11 @@
 
 All notable changes to `k-io-align` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `align_up`, `align_down`, `is_aligned`, `padding_for`, and `finish_layout` to `io_align`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
