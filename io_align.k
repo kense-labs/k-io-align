@@ -7,12 +7,12 @@ struct Layout {
     max_align: i64 = 1,
 }
 
-fn align_diagnostic(rc: i64) -> const u8[:] {
+inline fn align_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "alignment must be power of two in 1..4096";
 }
 
-fn pad_to(buf: u8[>..]&, align: i64, fill: u8, added: i64&) -> i64 {
+inline fn pad_to(buf: u8[>..]&, align: i64, fill: u8, added: i64&) -> i64 {
     added = 0;
     if !io_align_core::is_pow2(align) {
         return 1;
@@ -26,7 +26,7 @@ fn pad_to(buf: u8[>..]&, align: i64, fill: u8, added: i64&) -> i64 {
     return 0;
 }
 
-fn place_field(lay: Layout&, field_size: i64, field_align: i64, offset: i64&) -> i64 {
+inline fn place_field(lay: Layout&, field_size: i64, field_align: i64, offset: i64&) -> i64 {
     offset = 0;
     if !io_align_core::is_pow2(field_align) || field_size < 0 { return 1; }
     let aligned = io_align_core::align_up_unchecked(lay.size, field_align);
