@@ -4,5 +4,12 @@
   "mutant": [
     "if !io_align_core::is_pow2(align)",
     "if align <= 0"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 82,
+    "prefix": 81,
+    "previousFull": 72,
+    "previousSource": "1a9eefc76e3a65cb14df9e5794d366702bb88843",
+    "preservedRowsSha256": "152f0f5c1bca35087c86c776bf2b5e59829eb1ca9f0a302ab8fddb3ec37a1415"
+  }
 }
